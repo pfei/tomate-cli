@@ -78,7 +78,6 @@ export function createState(configPath: string, metricsPath: string) {
     _state = newState;
   }
 
-
   function skipCycle(): void {
     const currentState = getOrCreateState();
     const newState = { ...currentState };

@@ -17,7 +17,9 @@ describe("Timer State - Task Labeling", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     // Ensure loadConfig returns our mock object
-    vi.mocked(configUtils.loadConfig).mockReturnValue(mockConfig as any);
+    vi.mocked(configUtils.loadConfig).mockReturnValue(
+      mockConfig as ReturnType<typeof configUtils.loadConfig>,
+    );
   });
 
   it("should initialize with 'generic' task by default", () => {

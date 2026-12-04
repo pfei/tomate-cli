@@ -14,7 +14,7 @@ export function playSound(soundType: "pomodoro" | "break", getState: () => Timer
   });
 
   ffplayProcess
-    .on("error", () => { })   // silently ignore if ffplay not installed
-    .on("exit", () => { })
+    .on("error", () => {}) // silently ignore if ffplay not installed
+    .on("exit", () => {})
     .unref();
 }

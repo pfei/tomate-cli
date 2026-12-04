@@ -42,7 +42,6 @@ export function TimerScreen({ getState, updateState, onQuit, onConfig, onSkip, o
   useEffect(() => {
     if (isPaused) return;
     const tick = setInterval(() => {
-
       // If the mode changed externally (skip), this tick is stale —
       // don't write to state, let the sync loop pick up the new cycle.
       if (getState().currentMode !== mode) return;
@@ -108,10 +107,11 @@ export function TimerScreen({ getState, updateState, onQuit, onConfig, onSkip, o
           {isPaused && <Text color="red"> [PAUSED]</Text>}
         </Text>
         <Text> </Text>
-        {skipPending
-          ? <Text color="yellow">skip? press [s] again to confirm (3s)</Text>
-          : <Text color="gray">[p]ause  [s]kip  [c]onfig  [q]uit</Text>
-        }
+        {skipPending ? (
+          <Text color="yellow">skip? press [s] again to confirm (3s)</Text>
+        ) : (
+          <Text color="gray">[p]ause [s]kip [c]onfig [q]uit</Text>
+        )}
       </Box>
     </Box>
   );

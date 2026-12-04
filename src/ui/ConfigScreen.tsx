@@ -20,6 +20,7 @@ interface Props {
 }
 
 export function ConfigScreen({ configPath, getState, updateState, onBack }: Props) {
+  void getState;
   const config = loadConfig(configPath);
   const [screen, setScreen] = useState<Screen>("menu");
   const [editing, setEditing] = useState<NumericConfigKey | null>(null);
@@ -34,7 +35,10 @@ export function ConfigScreen({ configPath, getState, updateState, onBack }: Prop
   ];
 
   function handleMenuSelect(item: MenuItem) {
-    if (item.value === "back") { onBack(); return; }
+    if (item.value === "back") {
+      onBack();
+      return;
+    }
     setEditing(item.value as NumericConfigKey);
     setInputBuf("");
     setFeedback(null);
@@ -60,9 +64,20 @@ export function ConfigScreen({ configPath, getState, updateState, onBack }: Prop
 
   useInput((input, key) => {
     if (screen !== "editing") return;
-    if (key.escape) { setScreen("menu"); setEditing(null); setInputBuf(""); return; }
-    if (key.return) { commitEdit(); return; }
-    if (key.backspace || key.delete) { setInputBuf((b) => b.slice(0, -1)); return; }
+    if (key.escape) {
+      setScreen("menu");
+      setEditing(null);
+      setInputBuf("");
+      return;
+    }
+    if (key.return) {
+      commitEdit();
+      return;
+    }
+    if (key.backspace || key.delete) {
+      setInputBuf((b) => b.slice(0, -1));
+      return;
+    }
     if (/^\d$/.test(input)) setInputBuf((b) => b + input);
   });
 
@@ -81,7 +96,9 @@ export function ConfigScreen({ configPath, getState, updateState, onBack }: Prop
         alignItems="center"
         minWidth={46}
       >
-        <Text color="green" bold>Configure Pomodoro Timers</Text>
+        <Text color="green" bold>
+          Configure Pomodoro Timers
+        </Text>
         <Text> </Text>
 
         {screen === "menu" && (
@@ -94,22 +111,30 @@ export function ConfigScreen({ configPath, getState, updateState, onBack }: Prop
             )}
             <SelectInput items={menuItems} onSelect={handleMenuSelect} />
             <Text> </Text>
-            <Text color="gray" dimColor>↑↓ navigate   enter select</Text>
+            <Text color="gray" dimColor>
+              ↑↓ navigate enter select
+            </Text>
           </>
         )}
 
         {screen === "editing" && (
           <>
             <Text color="yellow">Set {editingLabel} duration</Text>
-            <Text color="gray" dimColor>(enter seconds, e.g. 1500 = 25 min)</Text>
+            <Text color="gray" dimColor>
+              (enter seconds, e.g. 1500 = 25 min)
+            </Text>
             <Text> </Text>
             <Box>
               <Text color="cyan">▶ </Text>
               <Text color="white">{inputBuf || " "}</Text>
-              <Text color="cyan" bold>█</Text>
+              <Text color="cyan" bold>
+                █
+              </Text>
             </Box>
             <Text> </Text>
-            <Text color="gray" dimColor>enter confirm   esc cancel</Text>
+            <Text color="gray" dimColor>
+              enter confirm esc cancel
+            </Text>
           </>
         )}
       </Box>

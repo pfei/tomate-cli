@@ -19,9 +19,18 @@ import { playSound } from "./utils/sound.js";
 dotenv.config();
 
 const knownFlags = [
-  "--config-path", "--metrics-path", "--show-paths", "--print-paths",
-  "--set-config-path", "--set-metrics-path", "--reset-config",
-  "--stats", "--report", "--report-json", "--help", "--task",
+  "--config-path",
+  "--metrics-path",
+  "--show-paths",
+  "--print-paths",
+  "--set-config-path",
+  "--set-metrics-path",
+  "--reset-config",
+  "--stats",
+  "--report",
+  "--report-json",
+  "--help",
+  "--task",
 ];
 
 const unknownFlags = argv.filter((arg) => arg.startsWith("--") && !knownFlags.includes(arg));
@@ -72,37 +81,59 @@ function updateOrAppendEnvVar(key: string, value: string) {
 
 if (argv.includes("--set-config-path")) {
   const newPath = getArgValue("--set-config-path");
-  if (newPath) { updateOrAppendEnvVar("TOMATE_CONFIG_PATH", newPath); console.log("Config path set in .env"); process.exit(0); }
-  else { console.error("Please provide a path after --set-config-path"); process.exit(1); }
+  if (newPath) {
+    updateOrAppendEnvVar("TOMATE_CONFIG_PATH", newPath);
+    console.log("Config path set in .env");
+    process.exit(0);
+  } else {
+    console.error("Please provide a path after --set-config-path");
+    process.exit(1);
+  }
 }
 if (argv.includes("--set-metrics-path")) {
   const newPath = getArgValue("--set-metrics-path");
-  if (newPath) { updateOrAppendEnvVar("TOMATE_METRICS_PATH", newPath); console.log("Metrics path set in .env"); process.exit(0); }
-  else { console.error("Please provide a path after --set-metrics-path"); process.exit(1); }
+  if (newPath) {
+    updateOrAppendEnvVar("TOMATE_METRICS_PATH", newPath);
+    console.log("Metrics path set in .env");
+    process.exit(0);
+  } else {
+    console.error("Please provide a path after --set-metrics-path");
+    process.exit(1);
+  }
 }
-if (argv.includes("--help")) { displayHelp(); process.exit(0); }
+if (argv.includes("--help")) {
+  displayHelp();
+  process.exit(0);
+}
 
 function main() {
   if (argv.includes("--reset-config")) {
-    resetConfig(CONFIG_PATH); process.exit(0);
+    resetConfig(CONFIG_PATH);
+    process.exit(0);
   } else if (argv.includes("--stats")) {
-    displayStatsBox(METRICS_PATH); process.exit(0);
+    displayStatsBox(METRICS_PATH);
+    process.exit(0);
   } else if (argv.includes("--report")) {
-    displayTasksReport(METRICS_PATH); process.exit(0);
+    displayTasksReport(METRICS_PATH);
+    process.exit(0);
   } else if (argv.includes("--report-json")) {
-    console.log(JSON.stringify(getTasksReport(METRICS_PATH), null, 2)); process.exit(0);
+    console.log(JSON.stringify(getTasksReport(METRICS_PATH), null, 2));
+    process.exit(0);
   } else {
     try {
       const config = loadConfig(CONFIG_PATH);
       updateState({ secondsLeft: config.pomodoro });
-      process.stdout.write('\x1B[2J\x1B[H');
+      process.stdout.write("\x1B[2J\x1B[H");
       const { unmount } = render(
         React.createElement(App, {
           configPath: CONFIG_PATH,
           getState,
           updateState,
           skipCycle,
-          onQuit: () => { unmount(); process.exit(0); },
+          onQuit: () => {
+            unmount();
+            process.exit(0);
+          },
           onTimeUp: () => {
             showTimeUpNotification(getState().currentMode);
             playSound(getState().currentMode === "pomodoro" ? "pomodoro" : "break", getState);

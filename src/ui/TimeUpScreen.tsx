@@ -36,11 +36,15 @@ export function TimeUpScreen({ mode, onDone }: Props) {
         flexDirection="column"
         minWidth={40}
       >
-        <Text color="yellow" bold>{title}</Text>
+        <Text color="yellow" bold>
+          {title}
+        </Text>
         <Text> </Text>
         <Text color="gray">{sub}</Text>
         <Text> </Text>
-        <Text color="gray" dimColor>starting next session in 3s...</Text>
+        <Text color="gray" dimColor>
+          starting next session in 3s...
+        </Text>
       </Box>
     </Box>
   );
