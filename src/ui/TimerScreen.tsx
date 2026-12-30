@@ -22,7 +22,7 @@ interface Props {
 
 export function TimerScreen({ getState, updateState, onQuit, onConfig, onSkip, onTimeUp }: Props) {
   const [seconds, setSeconds] = useState(() => getState().secondsLeft);
-  const [isPaused, setIsPaused] = useState(false);
+  const [isPaused, setIsPaused] = useState(() => getState().isPaused);
   const [mode, setMode] = useState(() => getState().currentMode);
   const [task, setTask] = useState(() => getState().currentTask);
   const [skipPending, setSkipPending] = useState(false);
