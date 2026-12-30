@@ -20,7 +20,6 @@ interface Props {
 }
 
 export function ConfigScreen({ configPath, getState, updateState, onBack }: Props) {
-  void getState;
   const config = loadConfig(configPath);
   const [screen, setScreen] = useState<Screen>("menu");
   const [editing, setEditing] = useState<NumericConfigKey | null>(null);
@@ -52,7 +51,7 @@ export function ConfigScreen({ configPath, getState, updateState, onBack }: Prop
       config[editing] = secs;
       saveConfig(config, configPath);
       updateState({ config });
-      if (editing === "pomodoro") updateState({ secondsLeft: secs });
+      if (editing === getState().currentMode) updateState({ secondsLeft: secs });
       setFeedback({ msg: `✅ Saved ${formatTime(secs)}`, ok: true });
     } else {
       setFeedback({ msg: "❌ Must be a positive number (seconds)", ok: false });
