@@ -82,6 +82,8 @@ Options:
   --reset-config            Reset config to defaults
   --config-path <path>      Custom config file path
   --metrics-path <path>     Custom metrics file path
+  --set-config-path <path>  Save config file path for future runs
+  --set-metrics-path <path> Save metrics file path for future runs
   --show-paths              Print config and metrics paths
 ```
 
