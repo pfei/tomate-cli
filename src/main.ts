@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 
 import dotenv from "dotenv";
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { homedir } from "node:os";
+import { dirname, join, resolve } from "node:path";
 import { argv } from "node:process";
 import React from "react";
 import { render } from "ink";
@@ -16,7 +18,12 @@ import { getTasksReport } from "./utils/metrics.js";
 import { resolveConfigPath, resolveMetricsPath } from "./utils/resolvePaths.js";
 import { playSound } from "./utils/sound.js";
 
-dotenv.config();
+const ENV_PATH = join(
+  process.env.XDG_CONFIG_HOME || join(homedir(), ".config"),
+  "tomate-cli",
+  ".env",
+);
+dotenv.config({ path: ENV_PATH });
 
 const knownFlags = [
   "--config-path",
@@ -63,10 +70,10 @@ if (argv.includes("--print-paths") || argv.includes("--show-paths")) {
 }
 
 function updateOrAppendEnvVar(key: string, value: string) {
-  const envPath = ".env";
+  mkdirSync(dirname(ENV_PATH), { recursive: true });
   let content = "";
-  if (existsSync(envPath)) {
-    content = readFileSync(envPath, "utf8");
+  if (existsSync(ENV_PATH)) {
+    content = readFileSync(ENV_PATH, "utf8");
     const regex = new RegExp(`^${key}=.*$`, "m");
     if (regex.test(content)) {
       content = content.replace(regex, `${key}=${value}`);
@@ -76,14 +83,14 @@ function updateOrAppendEnvVar(key: string, value: string) {
   } else {
     content = `${key}=${value}\n`;
   }
-  writeFileSync(envPath, content, "utf8");
+  writeFileSync(ENV_PATH, content, "utf8");
 }
 
 if (argv.includes("--set-config-path")) {
   const newPath = getArgValue("--set-config-path");
   if (newPath) {
-    updateOrAppendEnvVar("TOMATE_CONFIG_PATH", newPath);
-    console.log("Config path set in .env");
+    updateOrAppendEnvVar("TOMATE_CONFIG_PATH", resolve(newPath));
+    console.log("Config path saved in", ENV_PATH);
     process.exit(0);
   } else {
     console.error("Please provide a path after --set-config-path");
@@ -93,14 +100,15 @@ if (argv.includes("--set-config-path")) {
 if (argv.includes("--set-metrics-path")) {
   const newPath = getArgValue("--set-metrics-path");
   if (newPath) {
-    updateOrAppendEnvVar("TOMATE_METRICS_PATH", newPath);
-    console.log("Metrics path set in .env");
+    updateOrAppendEnvVar("TOMATE_METRICS_PATH", resolve(newPath));
+    console.log("Metrics path saved in", ENV_PATH);
     process.exit(0);
   } else {
     console.error("Please provide a path after --set-metrics-path");
     process.exit(1);
   }
 }
+
 if (argv.includes("--help")) {
   displayHelp();
   process.exit(0);
