@@ -59,12 +59,12 @@ ______________________________________________________________________
 
 ## Controls
 
-| Key | Action |
-|-----|--------|
-| `p` or `space` | Pause / Resume |
-| `s` (×2) | Skip current session (no metrics recorded) |
-| `c` | Open config menu |
-| `q` | Quit |
+| Key            | Action                                     |
+| -------------- | ------------------------------------------ |
+| `p` or `space` | Pause / Resume                             |
+| `s` (×2)       | Skip current session (no metrics recorded) |
+| `c`            | Open config menu                           |
+| `q`            | Quit                                       |
 
 ______________________________________________________________________
 
@@ -129,7 +129,7 @@ ______________________________________________________________________
 
 tomate-cli works on headless servers (no display required):
 
-- Sound and desktop notifications are automatically skipped when `$DISPLAY` and `$WAYLAND_DISPLAY` are unset
+- Sound and desktop notifications are automatically skipped when `$DISPLAY` and `$WAYLAND_DISPLAY` are unset (except sound on macOS)
 - tmux bell fires on session end — configure tmux to flash the status bar:
 
 ```bash
@@ -185,15 +185,15 @@ ______________________________________________________________________
 
 ## Dependencies
 
-| Package | Purpose |
-|---------|---------|
-| [ink](https://github.com/vadimdemedes/ink) | React renderer for terminal UI |
-| [react](https://react.dev/) | Component model and state management |
-| [ink-select-input](https://github.com/vadimdemedes/ink-select-input) | Keyboard-driven select menu |
-| [zod](https://github.com/colinhacks/zod) | Config schema validation |
-| [chalk](https://github.com/chalk/chalk) | Terminal colors |
-| [boxen](https://github.com/sindresorhus/boxen) | Boxed output for stats display |
-| [date-fns](https://date-fns.org/) | Date formatting for metrics |
+| Package                                                              | Purpose                              |
+| -------------------------------------------------------------------- | ------------------------------------ |
+| [ink](https://github.com/vadimdemedes/ink)                           | React renderer for terminal UI       |
+| [react](https://react.dev/)                                          | Component model and state management |
+| [ink-select-input](https://github.com/vadimdemedes/ink-select-input) | Keyboard-driven select menu          |
+| [zod](https://github.com/colinhacks/zod)                             | Config schema validation             |
+| [chalk](https://github.com/chalk/chalk)                              | Terminal colors                      |
+| [boxen](https://github.com/sindresorhus/boxen)                       | Boxed output for stats display       |
+| [date-fns](https://date-fns.org/)                                    | Date formatting for metrics          |
 
 ______________________________________________________________________
 

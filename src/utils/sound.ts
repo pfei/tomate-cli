@@ -2,7 +2,9 @@ import { spawn } from "node:child_process";
 import { TimerState } from "../core/state.js";
 
 export function playSound(soundType: "pomodoro" | "break", getState: () => TimerState): void {
-  const hasDisplay = !!(process.env.DISPLAY || process.env.WAYLAND_DISPLAY);
+  const hasDisplay =
+    process.platform === "darwin" || !!(process.env.DISPLAY || process.env.WAYLAND_DISPLAY);
+
   if (!hasDisplay) return;
 
   const { config } = getState();
