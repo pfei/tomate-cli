@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync, renameSync } from "node:fs";
 import { dirname } from "node:path";
 import { z } from "zod";
 import { displayError } from "./errors.js";
@@ -48,12 +48,15 @@ export function totalDuration(type: SessionType, sessions: Session[]): number {
 
 export function loadMetrics(metricsPath: string): Metrics {
   try {
-    if (!existsSync(metricsPath)) return DEFAULT_METRICS;
+    if (!existsSync(metricsPath)) return { sessions: [] };
     const data = JSON.parse(readFileSync(metricsPath, "utf-8"));
     return MetricsSchema.parse(data);
   } catch (error) {
     displayError("Failed to load metrics", error);
-    return DEFAULT_METRICS;
+    const backupPath = `${metricsPath}.corrupt-${Date.now()}`;
+    renameSync(metricsPath, backupPath);
+    console.error(`Old file kept as ${backupPath}`);
+    return { sessions: [] };
   }
 }
 
