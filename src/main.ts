@@ -142,9 +142,11 @@ function main() {
             unmount();
             process.exit(0);
           },
-          onTimeUp: () => {
+          onSessionEnd: () => {
             showTimeUpNotification(getState().currentMode);
             playSound(getState().currentMode === "pomodoro" ? "pomodoro" : "break", getState);
+          },
+          onTimeUp: () => {
             advanceCycle();
             updateState({ secondsLeft: getState().secondsLeft });
           },

@@ -13,9 +13,18 @@ interface Props {
   skipCycle: () => void;
   onQuit: () => void;
   onTimeUp: () => void;
+  onSessionEnd: () => void;
 }
 
-export function App({ configPath, getState, updateState, skipCycle, onQuit, onTimeUp }: Props) {
+export function App({
+  configPath,
+  getState,
+  updateState,
+  skipCycle,
+  onQuit,
+  onSessionEnd,
+  onTimeUp,
+}: Props) {
   const [screen, setScreen] = useState<AppScreen>("timer");
   const [completedMode, setCompletedMode] = useState<string>("pomodoro");
 
@@ -53,6 +62,7 @@ export function App({ configPath, getState, updateState, skipCycle, onQuit, onTi
         updateState({ secondsLeft: getState().secondsLeft });
       }}
       onTimeUp={() => {
+        onSessionEnd();
         setCompletedMode(getState().currentMode);
         setScreen("timeup");
       }}
